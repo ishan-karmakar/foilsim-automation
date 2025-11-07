@@ -40,17 +40,20 @@ def set_speed(speed: int):
 
 def set_altitude(alt):
     flightButton.click()
-    driver.execute_script(f"arguments[0].value = {alt}", driver.find_element(value = "slider2"))
+    driver.execute_script(f"""
+arguments[0].step = 50;
+arguments[0].value = {alt};
+""", driver.find_element(value = "slider2"))
 
 def set_angle(deg: int):
     shapeButton.click()
     driver.execute_script(f"arguments[0].value = {deg}", driver.find_element(value = "slider1"))
 
-def set_chord_length(length: int):
+def set_chord_length(length: float):
     sizeButton.click()
     driver.execute_script(f"arguments[0].value = {length}", driver.find_element(value = "slider1"))
 
-def set_wing_span(length: int):
+def set_wing_span(length: float):
     sizeButton.click()
     driver.execute_script(f"arguments[0].value = {length}", driver.find_element(value = "slider2"))
 
@@ -59,6 +62,12 @@ def get_lift():
 
 def get_drag():
     return driver.find_element(value = "dragBox").get_attribute("value")
+
+def get_clift():
+    return driver.find_element(value = "cLiftBox").get_attribute("value")
+
+def get_cdrag():
+    return driver.find_element(value = "cDragBox").get_attribute("value")
 
 def run_tests(file):
     for i in range(-20, 22, 2):
